@@ -33,6 +33,10 @@ XYNZ Bank wants to understand its customers better in order to grow customer lif
 | 3. Segmentation | K-means on 4 standardized variables (products, income, transactions, age); silhouette scores to compare 4, 6 and 8 clusters | six customer segments, profiled on yield and CLV |
 | 4. Prediction | Multiple linear regression with standardized coefficients and sensitivity checks | Ranked drivers of CLV |
 
+<p align="center">
+  <img src="outputs/cluster_process.jpeg" alt="cluster_process" width="100%">
+</p>
+
 ## 4. Key findings
 
 - **Zero income is not inactivity.** 16.9% of customers report zero income, yet 93.3% of them still transact. All records were kept.
