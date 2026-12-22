@@ -20,7 +20,7 @@ XYNZ Bank wants to understand its customers better in order to grow customer lif
 
 ## 2. Data
 
-10,000 customer records with 7 variables: products held, income, transactions, age, age category, yield and CLV. There were no missing values and no customer ID in the dataset. Data investigation is required for records with Income = 0;  whether these are true zeros, missing values or whether something else applies. CLV is a derived value from other attributes, but the true definition is unknown in the case context.
+10,000 customer records with 7 variables: products held, income, transactions, age, age category, yield and CLV. There were no missing values and no customer ID in the dataset. Data investigation is required for records with nil income;  whether these are true zeros, missing values or whether something else applies. CLV is a derived value from other attributes, but the true definition is unknown in the case context.
 
 >###### ⚠️ Raw customer data is not included in this repository.
 
@@ -44,16 +44,15 @@ XYNZ Bank wants to understand its customers better in order to grow customer lif
 - **Under-30s have lower CLV** ($1,246 vs $2,079), but this reflects lower income and activity, not proven undervaluation.
 - **Six segments with substantially different value profiles:**
 
-  | Segment | Size | Avg CLV | Note |
-  |---|---|---|---|
-  | Elite Earners | 469 | $4,365 | Highest CLV and income |
-  | Multi-Product Core | 1,270 | $3,311 | Holds the most products |
-  | Single Product Earners | 2,000 | $2,229 | One product, solid activity |
-  | Senior Stalwarts | 2,380 | $1,421 | Highest yield, 43% of total yield |
-  | Mid-Life Balancers | 1,290 | $1,963 | Lower income, more products |
-  | Young Starters | 2,591 | $935 | Lowest value on every measure |
+<p align="center">
+  <img src="outputs/cluster_profiles.jpeg" alt="cluster_profiles" width="100%">
+</p>
 
 - **Four-predictor linear regression estimates CLV = - 348.3 (intercept)+ 0.59 Income + 2.21 Transaction_Count + 5.16 Age + 519.5 Product holding. However, income is found as the strongest CLV driver** (standardized beta 0.62), ahead of transactions (0.28), products (0.25) and age (0.07). One extra product is linked to about $519 more CLV. The model explains 86% (R²) of CLV variation in-sample.
+
+<p align="center">
+  <img src="outputs/liner_reg_model.jpeg" alt="liner_reg_model" width="100%">
+</p>
 
 ## 5. Recommendations
 
